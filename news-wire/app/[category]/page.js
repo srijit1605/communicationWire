@@ -9,20 +9,22 @@ import CategoryLeftHandWidget from '@/components/CategoryLeftHandWidget/Category
 import RightHandWidget from '@/components/RightHandWidgets/RightHandWidget';
 
 const page = ({params}) => {
+  const category = decodeURIComponent(params.category || '');
   return (
-    <div className={styles.main}>{[params.category]} page
-    <Container className={styles.heroContainerAlignment}>
-    <Row className={styles.rowGutter}>
-          <Col sm={12} md={8} >
-          <CategoryLeftHandWidget category= {[params.category]}/>
+    <div className={styles.main}>
+      <h2 style={{ textTransform: 'capitalize', padding: '12px 16px 0' }}>{category}</h2>
+      <Container className={styles.heroContainerAlignment}>
+        <Row className={styles.rowGutter}>
+          <Col sm={12} md={8}>
+            <CategoryLeftHandWidget category={category} />
           </Col>
           <Col sm={12} md={4}>
-          <RightHandWidget/>
+            <RightHandWidget />
           </Col>
         </Row>
-    </Container>
+      </Container>
     </div>
-  )
-}
+  );
+};
 
 export default page

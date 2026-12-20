@@ -12,7 +12,7 @@ const SnippetNews = ({ title, articles = [], fulWidth=false }) => {
       {title ? <div className={styles.headerSection}>{title}</div> : null}
       <div className={styles.articleWrapper}>{articles && articles.map((article) => (
         
-    <Link className={styles.articleLayout} style={fulWidth? {width: '100%'} : {maxWidth:'330.9px'}} href={`/article/${article.id}`} passHref>
+    <Link key={article.id} className={styles.articleLayout} style={fulWidth? {width: '100%'} : {maxWidth:'330.9px'}} href={`/article/${article.id}`} passHref>
           <div className={styles.articleImageDiv}  style={{background:`url(${article.img})`, backgroundSize:'cover'}}></div>
           <div className={styles.articleDetails}>
             <h5 className={styles.articleHeader}>{article.title}</h5>

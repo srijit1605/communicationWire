@@ -11,7 +11,7 @@ const Header = () => {
             <SocialTab />
             <div className={styles.siteNameAlignment}>
                 <div className={styles.leftQuote}>
-                    <p>"This is just a change to bring back the habit."</p>
+                    <p>&ldquo;This is just a change to bring back the habit.&rdquo;</p>
                     <p className={styles.quoteSpeaker}>- Srijit Ghosh</p>
                 </div>
                 <div className={styles.siteDescription}>
@@ -19,7 +19,7 @@ const Header = () => {
                     <div className={styles.siteSubName}>News with credibility</div>
                 </div>
                 <div className={styles.rightQuote}>
-                    <p>"This is also simply to keep the checkbox green"</p>
+                    <p>&ldquo;This is also simply to keep the checkbox green&rdquo;</p>
                     <p className={styles.quoteSpeaker}>- Srijit Ghosh</p>
                 </div>
             </div>

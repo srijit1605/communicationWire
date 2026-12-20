@@ -8,32 +8,29 @@ import RightWidget from "@/components/Hero/RightWidget/RightWidget";
 import HeroFeature from "@/components/Hero/HeroFeature/HeroFeature";
 import LeftHighlights from "@/components/Hero/LeftHighlights/LeftHighlights";
 import FeatureRelated from "@/components/Hero/HeroFeature/FeatureRelated/FeatureRelated";
-import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import LeftHandWidget from "@/components/LeftHandWidgets/LeftHandWidget";
 import RightHandWidget from "@/components/RightHandWidgets/RightHandWidget";
 import BottomWidget from "@/components/BottomWidgets/BottomWidget";
-import { articles } from '@/app/helper';
 import { fetchAllTasksStart } from '@/redux/tasksSlice';
 import { useDispatch, useSelector } from "react-redux";
 // import ProfileDropdownMenu from "@/components/ProfileDropdownMenu/ProfileDropdownMenu";
 
 export default function Home() {
-  const [data, setData] = useState(articles)
   const dispatch = useDispatch();
-  const { tasks, loader, err } = useSelector((state) => state.tasks);
-      useEffect(() => {
-          dispatch(fetchAllTasksStart()); 
-        }, [dispatch]);
-        if (loader) {
-          return <div>Loading...</div>;
-        }
-  
-        if (err) {
-          return <div>Error: {err}</div>;
-        }
-  
-        console.log(tasks, 'lol')
+  const { loading, error } = useSelector((state) => state.tasks);
+
+  useEffect(() => {
+    dispatch(fetchAllTasksStart());
+  }, [dispatch]);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
 
   return (
     <div className={styles.main}>

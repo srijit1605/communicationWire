@@ -1,5 +1,5 @@
 "use client"
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import styles from "../../page.module.css";
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
@@ -10,32 +10,15 @@ import { articles } from '@/app/helper'
 import News from '@/components/News/News';
 
 const ArticlePage = ({ params }) => {
-  const tempArticle = articles.filter((article) => article.id == params.id)
-  const [article, setArticle] = useState(tempArticle[0]); 
-  const [loading, setLoading] = useState(false); 
-
-  // useEffect(() => {
-  //   const fetchArticle = async () => {
-  //     try {
-  //       const response = await fetch(`/api/fetch_article/${params.id}`); 
-  //       const data = await response.json();
-  //       setArticle(data);
-  //     } catch (error) {
-  //       console.error('Error fetching article:', error);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-
-  //   fetchArticle();
-  // }, [params.id]);
-
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+  const article = articles.find((item) => String(item.id) === String(params.id));
 
   if (!article) {
-    return <div>Article not found.</div>;
+    return (
+      <div className={styles.main} style={{ padding: '40px 16px', textAlign: 'center' }}>
+        <h2>Article not found</h2>
+        <p>The article you&apos;re looking for doesn&apos;t exist.</p>
+      </div>
+    );
   }
 
   return (

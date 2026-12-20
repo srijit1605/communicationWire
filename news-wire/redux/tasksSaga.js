@@ -13,7 +13,7 @@ import {
 import axios from 'axios';
 
 // API URL
-const API_URL = 'http://localhost:8000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
 function* fetchTasks() {
   try {

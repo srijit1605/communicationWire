@@ -33,7 +33,7 @@ const ImageCard = ({widget= false, articles}) => {
   return (
     <div style={{margin: '10px 0'}}>
       <Carousel responsive={widget? responsiveWidget : responsive}>
-        {articles && articles.map((article) => <SingleImageCard article={article}/>)}
+        {articles && articles.map((article) => <SingleImageCard key={article.id} article={article}/>)}
       </Carousel>
     </div>
   )

@@ -5,49 +5,72 @@ import { fetchFeedsStart } from '@/redux/feedsSlice';
 import { fetchRSSTasksStart } from '@/redux/tasksSlice';
 
 const Feedlist = () => {
-    const dispatch = useDispatch();
-    const { feeds, loading, error } = useSelector((state) => state.feeds);
-    const { tasks, loader, err } = useSelector((state) => state.tasks);
-    
-    useEffect(() => {
-        dispatch(fetchFeedsStart()); 
-      }, [dispatch]);
+  const dispatch = useDispatch();
+  const { feeds, loading, error } = useSelector((state) => state.feeds);
+  const { loading: tasksLoading, error: tasksError } = useSelector((state) => state.tasks);
 
-      if (loading) {
-        return <div>Loading...</div>;
-      }
-    
-      if (error) {
-        return <div>Error: {error}</div>;
-      }
+  useEffect(() => {
+    dispatch(fetchFeedsStart());
+  }, [dispatch]);
 
-      if (loader) {
-        return <div>Loading...</div>;
-      }
+  if (loading || tasksLoading) {
+    return <div>Loading...</div>;
+  }
 
-      if (err) {
-        return <div>Error: {err}</div>;
-      }
+  if (error || tasksError) {
+    return <div>Error: {error || tasksError}</div>;
+  }
 
-      console.log(feeds)
+  const feedItems = feeds?.data || [];
 
   return (
-    <div style={{width: '100%'}}>
-        <h2>Feeds list</h2>
-        {feeds.data && feeds.data.map((feed, key) => (<div key={key} style={{display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center', padding: '10px 20px', border: '1px solid #e8e8e8', margin: '10px'}}>
-        <div style={{minWidth: '500px'}}>{feed.name} <strong> url:</strong>{feed.url}</div>
-        <div style={{display: 'flex', }}>
-        <Button onClick={() => {
-            dispatch(fetchRSSTasksStart(feed.id))
-            console.log(tasks)
-            }} style={{margin: '10px'}}>Fetch</Button>
-        <Button style={{margin: '10px'}}>Schedule</Button>
-        <Button style={{margin: '10px'}}>Update</Button>
-        <Button style={{margin: '10px'}}>Delete</Button>
-        </div>
-    </div>))}
+    <div style={{ width: '100%' }}>
+      <h2>Feeds list</h2>
+      {feedItems.length === 0 ? (
+        <p>No feeds added yet.</p>
+      ) : (
+        feedItems.map((feed) => (
+          <div
+            key={feed.id || feed.url}
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '12px',
+              width: '100%',
+              alignItems: 'center',
+              padding: '10px 20px',
+              border: '1px solid #e8e8e8',
+              margin: '10px 0',
+            }}
+          >
+            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
+              {feed.name} <strong>url:</strong> {feed.url}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+              <Button
+                onClick={() => {
+                  dispatch(fetchRSSTasksStart(feed.id));
+                }}
+                style={{ margin: '4px' }}
+              >
+                Fetch
+              </Button>
+              <Button disabled title="Not yet implemented" style={{ margin: '4px' }}>
+                Schedule
+              </Button>
+              <Button disabled title="Not yet implemented" style={{ margin: '4px' }}>
+                Update
+              </Button>
+              <Button disabled title="Not yet implemented" style={{ margin: '4px' }}>
+                Delete
+              </Button>
+            </div>
+          </div>
+        ))
+      )}
     </div>
-  )
-}
+  );
+};
 
 export default Feedlist

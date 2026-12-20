@@ -5,7 +5,7 @@ const News = ({article}) => {
 
   return (
     <div className={styles.heroFeatureModule}>
-      <img className={styles.featureImage} src={article.img} alt='writers building' title='writers building' />
+      <img className={styles.featureImage} src={article.img} alt={article.title || 'Article image'} title={article.title || 'Article image'} />
       <h5 className={styles.featureCategory}>{article.categories}</h5>
       <h2 className={styles.featureTitle}>{article.title}</h2>
       <div className={styles.detailsAlignment}>

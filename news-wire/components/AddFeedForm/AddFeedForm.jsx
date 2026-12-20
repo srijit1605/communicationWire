@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import { createFeedStart } from '@/redux/feedsSlice';
@@ -9,6 +9,7 @@ import { Button, Form } from 'react-bootstrap';
 
 const AddFeedForm = () => {
   const dispatch = useDispatch();
+  const { loading, error } = useSelector((state) => state.feeds);
   
   const [formData, setFormData] = useState({
     url: '',
@@ -25,6 +26,7 @@ const AddFeedForm = () => {
   // Handle input changes for each field
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+    if (formError) setFormError('');
     setFormData((prevData) => ({
       ...prevData,
       [name]: type === 'checkbox' ? checked : value,
@@ -48,29 +50,39 @@ const AddFeedForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!formData.url) {
+    const trimmedUrl = formData.url.trim();
+    if (!trimmedUrl) {
       setFormError('Feed URL is required');
       return;
     }
 
-    const serialNumber = Math.floor(Math.random() * 1000);
-    const feedName = formData.name || `test name ${serialNumber}`;
-    const categoriesArray = formData.categories.split(',').map((category) => category.trim());
-    const tagsArray = formData.tags.split(',').map((tag) => tag.trim());
+    const trimmedName = formData.name.trim();
+    if (!trimmedName) {
+      setFormError('Feed name is required');
+      return;
+    }
+
+    const categoriesArray = formData.categories
+      .split(',')
+      .map((category) => category.trim())
+      .filter(Boolean);
+    const tagsArray = formData.tags
+      .split(',')
+      .map((tag) => tag.trim())
+      .filter(Boolean);
 
     const newFeed = {
-      name: feedName,
-      url: formData.url,
-      news_count: formData.newsCount || 10,
+      name: trimmedName,
+      url: trimmedUrl,
+      news_count: Number(formData.newsCount) || 10,
       auto_dialer: formData.autoDialer,
-      author: formData.author,
+      author: formData.author.trim(),
       categories: categoriesArray,
       tags: tagsArray,
-      delay: formData.delay || 5,
+      delay: Number(formData.delay) || 5,
     };
 
     dispatch(createFeedStart(newFeed));
-    console.log('newFeed', newFeed);
     resetForm();
   };
 
@@ -132,7 +144,6 @@ const AddFeedForm = () => {
                 className={styles.inputField}
                 onChange={handleChange}
                 min="1"
-                defaultValue={10}
               />
             </Form.Group>
           </Col>
@@ -178,7 +189,6 @@ const AddFeedForm = () => {
                 onChange={handleChange}
                 className={styles.inputField}
                 min="1"
-                defaultValue={5}
               />
             </Form.Group>
           </Col>
@@ -196,10 +206,12 @@ const AddFeedForm = () => {
           </Col>
         </Row>
 
-        {formError && <p className={styles.error}>{formError}</p>}
+        {(formError || error) && (
+          <p className={styles.error}>{formError || error}</p>
+        )}
 
-        <Button className={styles.submitButton} type="submit">
-          Add Feed
+        <Button className={styles.submitButton} type="submit" disabled={loading}>
+          {loading ? 'Adding...' : 'Add Feed'}
         </Button>
       </Form>
     </div>
