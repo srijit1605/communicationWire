@@ -1,6 +1,7 @@
 "use client"
 
 import React from 'react'
+import { useParams } from 'next/navigation';
 import styles from "../page.module.css";
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
@@ -8,8 +9,10 @@ import Col from 'react-bootstrap/Col';
 import CategoryLeftHandWidget from '@/components/CategoryLeftHandWidget/CategoryLeftHandWidget';
 import RightHandWidget from '@/components/RightHandWidgets/RightHandWidget';
 
-const page = ({params}) => {
-  const category = decodeURIComponent(params.category || '');
+const CategoryPage = () => {
+  const params = useParams();
+  const rawCategory = Array.isArray(params?.category) ? params.category[0] : params?.category;
+  const category = decodeURIComponent(rawCategory || '');
   return (
     <div className={styles.main}>
       <h2 style={{ textTransform: 'capitalize', padding: '12px 16px 0' }}>{category}</h2>
@@ -27,4 +30,4 @@ const page = ({params}) => {
   );
 };
 
-export default page
+export default CategoryPage
